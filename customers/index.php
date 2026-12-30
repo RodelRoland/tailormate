@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../config/database.php';
+require __DIR__ . '/../includes/bootstrap.php';
 $pageTitle = 'Customers';
 $basePath = '../';
 $customers = $pdo->query('SELECT * FROM customers ORDER BY customer_id DESC')->fetchAll();
@@ -30,7 +30,7 @@ require __DIR__ . '/../includes/header.php';
 <td><div class="actions">
 <a class="btn btn-primary btn-small" href="../measurements/create.php?customer_id=<?= (int)$customer['customer_id'] ?>">Add Measurement</a>
 <a class="btn btn-secondary btn-small" href="edit.php?id=<?= (int)$customer['customer_id'] ?>">Edit</a>
-<a class="btn btn-danger btn-small" href="delete.php?id=<?= (int)$customer['customer_id'] ?>" onclick="return confirm('Delete this customer and all connected records?');">Delete</a>
+<form method="POST" action="delete.php" onsubmit="return confirm('Delete this customer and all connected records?');"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$customer['customer_id'] ?>"><button class="btn btn-danger btn-small" type="submit">Delete</button></form>
 </div></td>
 </tr>
 <?php endforeach; ?>

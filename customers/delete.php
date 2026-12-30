@@ -1,7 +1,8 @@
 <?php
-require __DIR__ . '/../config/database.php';
+require __DIR__ . '/../includes/bootstrap.php';
+require_post_request();
 
-$customerId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$customerId = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 
 if (!$customerId) {
     exit('Invalid customer ID.');

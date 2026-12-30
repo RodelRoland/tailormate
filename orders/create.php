@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../config/database.php';
+require __DIR__ . '/../includes/bootstrap.php';
 
 $isEdit = isset($_GET['id']);
 $pageTitle = $isEdit ? 'Edit Order' : 'Add Order';
@@ -105,6 +105,7 @@ require __DIR__ . '/../includes/header.php';
 <div class="alert alert-error">Add at least one customer before creating an order.</div>
 <?php else: ?>
 <form class="form-card" method="POST">
+    <?= csrf_field() ?>
 <div class="form-grid">
     <div class="form-group full-width">
         <label for="customer_id">Customer</label>

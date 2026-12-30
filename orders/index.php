@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../config/database.php';
+require __DIR__ . '/../includes/bootstrap.php';
 $pageTitle = 'Orders';
 $basePath = '../';
 
@@ -52,7 +52,7 @@ require __DIR__ . '/../includes/header.php';
         <div class="actions">
             <a class="btn btn-secondary btn-small" href="view.php?id=<?= (int)$order['order_id'] ?>">View</a>
             <a class="btn btn-secondary btn-small" href="edit.php?id=<?= (int)$order['order_id'] ?>">Edit</a>
-            <a class="btn btn-danger btn-small" href="delete.php?id=<?= (int)$order['order_id'] ?>" onclick="return confirm('Delete this order?');">Delete</a>
+            <form method="POST" action="delete.php" onsubmit="return confirm('Delete this order?');"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$order['order_id'] ?>"><button class="btn btn-danger btn-small" type="submit">Delete</button></form>
         </div>
     </td>
 </tr>
