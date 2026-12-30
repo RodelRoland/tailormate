@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../config/database.php';
+require __DIR__ . '/../includes/bootstrap.php';
 
 $pageTitle = 'Edit Customer';
 $basePath = '../';
@@ -72,6 +72,7 @@ require __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <form class="form-card" method="POST">
+    <?= csrf_field() ?>
     <div class="form-grid">
         <div class="form-group">
             <label for="full_name">Full Name</label>

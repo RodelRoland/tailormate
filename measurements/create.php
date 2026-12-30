@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../config/database.php';
+require __DIR__ . '/../includes/bootstrap.php';
 
 $pageTitle = 'Add Measurement';
 $basePath = '../';
@@ -108,6 +108,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
 <?php else: ?>
     <form class="form-card" method="POST">
+        <?= csrf_field() ?>
         <div class="form-grid">
             <div class="form-group">
                 <label for="customer_id">Customer</label>

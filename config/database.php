@@ -1,9 +1,10 @@
 <?php
-// Database configuration for TailorsMate.
-$host = 'localhost';
-$dbname = 'tailorsmate_db';
-$username = 'root';
-$password = '';
+// Database configuration for TailorsMate. Defaults match a local XAMPP install;
+// set DB_HOST, DB_NAME, DB_USER and DB_PASS to override them.
+$host = getenv('DB_HOST') !== false ? getenv('DB_HOST') : 'localhost';
+$dbname = getenv('DB_NAME') !== false ? getenv('DB_NAME') : 'tailorsmate_db';
+$username = getenv('DB_USER') !== false ? getenv('DB_USER') : 'root';
+$password = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
 
 try {
     $pdo = new PDO(
@@ -17,5 +18,7 @@ try {
         ]
     );
 } catch (PDOException $exception) {
-    exit('Database connection failed: ' . $exception->getMessage());
+    error_log('TailorsMate database connection failed: ' . $exception->getMessage());
+    http_response_code(500);
+    exit('The database is unavailable. Check the connection settings and try again.');
 }

@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../config/database.php';
+require __DIR__ . '/../includes/bootstrap.php';
 
 $pageTitle = 'Measurements';
 $basePath = '../';
@@ -85,13 +85,7 @@ require __DIR__ . '/../includes/header.php';
                                         Edit
                                     </a>
 
-                                    <a
-                                        class="btn btn-danger btn-small"
-                                        href="delete.php?id=<?= (int) $measurement['measurement_id'] ?>"
-                                        onclick="return confirm('Delete this measurement record?');"
-                                    >
-                                        Delete
-                                    </a>
+                                    <form method="POST" action="delete.php" onsubmit="return confirm('Delete this measurement record?');"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $measurement['measurement_id'] ?>"><button class="btn btn-danger btn-small" type="submit">Delete</button></form>
                                 </div>
                             </td>
                         </tr>
